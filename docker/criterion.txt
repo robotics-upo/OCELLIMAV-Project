@@ -1,0 +1,18 @@
+Pass criterion, written 2026-12-29 03:34:34 CET, before any image was built or any model was run.
+Source: paper PDF, https://robotics.upo.es/papers/icra19ocelli.pdf (authors' group server), DOI 10.1109/ICRA.2019.8794057.
+Test sets (marked "v" by the authors; same numbers in simulation_testing.py, deleted from HEAD, and fine_tune_testing.py):
+  synthetic_model: outdoor 12,23,44; indoor 55,72,89; porch 101,117,126 (the samples of the three sets are pooled)
+  real_model: outdoor data10v; indoor data14v
+Metric: as in their scripts, mean over the 3 axes of the mean squared error, (rad/s)^2.
+PRIMARY
+ A. Table I (the paper gives only the mean over axes): each of the five values within +-15 %.
+    synthetic outdoor 0.034, indoor 0.044, porch 0.044; real outdoor 0.171, indoor 0.228
+ B. In each of the five scenarios the network MSE is below that of both trivial predictors
+    (always zero; constant mean rate of the same test set).
+SECONDARY (reported; read from the bar chart of Fig. 7, about +-0.01; real indoor set, RMSE rad/s, axes x,y,z)
+ C. CNNBiGRU 0.437, 0.396, 0.453: each within +-10 %
+ D. Geometry 0.946, 0.822, 0.908: each within +-15 %, released code (ocelliopt_node) on the same set
+ Known before running: C squared and averaged gives 0.184, not the 0.228 of Table I for the same set,
+ so the paper itself is not consistent and A(real indoor) and C can hardly both hold.
+Overall: "success" needs A and B; if A or B fails for any scenario the result is "partial".
+Fuller's method (Fig. 7) and the Kalman bias test (Fig. 6) are not evaluated.

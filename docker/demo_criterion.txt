@@ -1,0 +1,4 @@
+Criterion of the default offline demo, written 2026-12-29 03:44:19 CET before its first run (criterion.txt is unchanged).
+Input: the two bundled text files geometry_approach/ocelli_optimizer/data/data10.txt and data15.txt. They are NOT the paper's
+test sets (probe_data.py finds no matching frames) and may be training or older data, so no paper number applies.
+PASS: real_model.hdf5 MSE below both trivial predictors on each file. Geometric node: first 500 rows of data10.txt, reported only.
